@@ -1142,7 +1142,7 @@ set_library() {
     set_virtual_library "libiconv" $2
     ;;
   libiconv)
-    ENABLED_LIBRARIES[LIBRARY_LIBICONV]=$2
+    ENABLED_LIBRARIES[LIBRARY_LIBICONV]=0
     ;;
   libilbc)
     ENABLED_LIBRARIES[LIBRARY_LIBILBC]=$2
@@ -1382,7 +1382,7 @@ set_virtual_library() {
     if [[ ${FFMPEG_KIT_BUILD_TYPE} == "ios" ]] || [[ ${FFMPEG_KIT_BUILD_TYPE} == "tvos" ]] || [[ ${FFMPEG_KIT_BUILD_TYPE} == "macos" ]] || [[ ${FFMPEG_KIT_BUILD_TYPE} == "apple" ]]; then
       ENABLED_LIBRARIES[LIBRARY_APPLE_LIBICONV]=$2
     else
-      ENABLED_LIBRARIES[LIBRARY_LIBICONV]=$2
+      ENABLED_LIBRARIES[LIBRARY_LIBICONV]=0
     fi
     ;;
   libuuid)
